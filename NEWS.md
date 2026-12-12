@@ -1,4 +1,16 @@
 # RevGadgets 1.3.0
+## New features
+
+* New functions for stochastic mapping: `processStochasticMaps()` reads and summarizes
+  maps from RevBayes, and `plotStochasticMaps()` plots the maps.
+
+## Bug fixes
+
+* Fixed placement of sampled ancestors in `plotFBDTree()` with ggtree from Bioconductor 3.24. The new
+  ggtree layout returned missing y-coordinates for sampled ancestors, which
+  dropped them from the plot and shifted the nodes above them.
+* Updated tests to be robust to changes in the structure of ggtree plot data
+  in Bioconductor 3.24.
 
 ## RevGadgets 1.2.1
 Patch release to fix testing failures on development R, no changes to functions.
