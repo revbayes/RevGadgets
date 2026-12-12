@@ -336,6 +336,8 @@ plotTreeFull <- function(tree,
       ...
     )
   }
+  
+  pp$data <- .fillSampledAncestorY(pp$data)
 
   #### parameter compatibility checks ###
   if (length(node_pp_color) == 2 &

@@ -271,6 +271,38 @@
   return(labs)
 }
 
+.fillSampledAncestorY <- function(d) {
+  bad <- is.na(d$y)
+  if (!any(bad)) return(d)          # older ggtree: nothing to fix
+  
+  parent_of <- function(n) d$parent[match(n, d$node)]
+  
+  # the NaN nodes plus all of their ancestors
+  todo <- frontier <- d$node[bad]
+  repeat {
+    up <- setdiff(parent_of(frontier), todo)
+    if (length(up) == 0) break
+    todo <- c(todo, up)
+    frontier <- up
+  }
+  
+  # depth of each node, so we can work from the tips up
+  depth <- vapply(todo, function(n) {
+    k <- 0
+    while (parent_of(n) != n) { n <- parent_of(n); k <- k + 1 }
+    k
+  }, numeric(1))
+  
+  for (n in todo[order(depth, decreasing = TRUE)]) {
+    i    <- match(n, d$node)
+    kids <- which(d$parent == n & d$node != n)
+    for (col in intersect(c("y", "angle"), names(d))) {
+      d[[col]][i] <- mean(d[[col]][kids])
+    }
+  }
+  d
+}
+
 .findTreeLines <- function(lines) {
   # pull out tree block only
   start_tree_block <-

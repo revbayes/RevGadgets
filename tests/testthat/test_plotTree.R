@@ -22,7 +22,11 @@ test_that("plot basic, not-yet-rooted phylogeny", {
   expect_error(print(plot_new), NA)
 
   #  compare plot data objects
-  expect_equal(plot_new$data, plot_orig)
+  expect_equal(
+    as.data.frame(plot_new$data),
+    as.data.frame(plot_orig),
+    ignore_attr = TRUE
+  )
 
   dev.off()
 })

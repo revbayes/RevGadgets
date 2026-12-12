@@ -23,6 +23,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Carrie Tribble \email{ctribble09@gmail.com} (\href{https://orcid.org/0000-0001-7263-7885}{ORCID})
   \item Michael R. May
   \item William A. Freyman
   \item Michael J. Landis

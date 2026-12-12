@@ -26,7 +26,6 @@ URL: https://github.com/revbayes/RevGadgets, https://revbayes.github.io/tutorial
 BugReports: https://github.com/revbayes/RevGadgets/issues
 License: GPL-3
 Encoding: UTF-8
-RoxygenNote: 7.3.2
 Depends: R (>= 4.2.0)
 biocViews:
 Imports: ape (>= 5.4), phytools (>= 0.7-70), dplyr (>= 1.0.0),
@@ -41,3 +40,4 @@ Suggests: testthat,
           knitr,
           rmarkdown,
           phangorn
+Config/roxygen2/version: 8.1.2
