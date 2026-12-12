@@ -6,10 +6,9 @@ to ggtree in Bioconductor 3.24.
 ## Test environments
 Tested via GitHub actions on the following platforms (and R versions):
 
-* macOS-latest (release R)
-* windows-latest (release R)
-* ubuntu-latest (release R)
-* ubuntu-latest (devel R)
+* win-builder (R-devel)
+* R-hub: Linux R-devel (Ubuntu clang, Fedora gcc), Linux R-release
+* GitHub Actions
 
 Tested locally on Mac OS v. 27.2.1 , R v. 4.6.2
 
