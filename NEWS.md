@@ -1,3 +1,5 @@
+# RevGadgets 1.3.0
+
 ## RevGadgets 1.2.1
 Patch release to fix testing failures on development R, no changes to functions.
 
