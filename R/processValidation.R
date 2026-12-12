@@ -1,7 +1,7 @@
 #' Process RevBayes validation Results
 #'
 #' @description
-#' Reads and processes the output of a set of simulation replicates to assesss
+#' Reads and processes the output of a set of simulation replicates to assess
 #' calibration. For each specified parameter, it calculates the coverage
 #' frequency across a range of Highest Posterior Density (HPD) interval widths.
 #'
@@ -23,7 +23,7 @@
 #'   messages to the console.
 #'
 #' @return A named list of data frames. Each data frame corresponds to a parameter and contains
-#' the HPD witdth, the count of simulations where the true value was within the HPD interval,
+#' the HPD width, the count of simulations where the true value was within the HPD interval,
 #' the total count and the coverage frequency.
 #'
 #' @examples
