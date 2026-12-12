@@ -2,7 +2,9 @@
 ## New features
 
 * New functions for stochastic mapping: `processStochasticMaps()` reads and summarizes
-  maps from RevBayes, and `plotStochasticMaps()` plots the maps.
+  maps from RevBayes, and `plotStochasticMaps()` plots the maps; `processValidation()`
+  reads and summarizes model validation results, and `plotValidation()` plots those
+  results.
 
 ## Bug fixes
 
