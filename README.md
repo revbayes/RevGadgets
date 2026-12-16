@@ -6,8 +6,7 @@
 ![CRAN](https://www.r-pkg.org/badges/last-release/RevGadgets)
 ![downloads](https://cranlogs.r-pkg.org/badges/grand-total/RevGadgets)
 [![R-CMD-check](https://github.com/revbayes/RevGadgets/workflows/R-CMD-check/badge.svg)](https://github.com/revbayes/RevGadgets/actions)
-<a href="https://zenodo.org/badge/latestdoi/162725392"><img src="https://zenodo.org/badge/162725392.svg" alt="DOI"></a>
-
+<a href="https://doi.org/10.5281/zenodo.5579833"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.5579833.svg" alt="DOI"></a>
 
 
 <!-- badges: end -->
@@ -62,6 +61,8 @@ This is a growing list: please let us know if you want to contribute your own!
 
 - [Reading stochastic maps for use with phytools](https://gist.github.com/cmt2/f8f875461ae993e35f51f2b41877913c)
 - [Convert BioGeoBears output for plotting with RevGadgets](https://gist.github.com/cmt2/c2425575be47c1a574df02ebe4058d38)
+- [Convert standard phylo object for plotting with RevGadgets](https://gist.github.com/cmt2/c4af02165cc55a4588a34642f8da4030)
+- [Processing and plotting model validation analyses from RevBayes](https://gist.github.com/basantakhakurel/dc8c4bc3c21b5cd3727f82e20b30400b)
 
 ### Contributing:
 

@@ -31,6 +31,10 @@ test_that("plots FBD tree", {
   dev.off()
 
   # compare plot data objects
-  expect_equal(plot_new$data, plot_orig)
+  expect_equal(
+    as.data.frame(plot_new$data),
+    as.data.frame(plot_orig),
+    ignore_attr = TRUE
+  )
 
 })

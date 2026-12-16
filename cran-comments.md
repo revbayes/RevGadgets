@@ -1,16 +1,16 @@
 ## Release summary
-This is a patch release to adjust tests that were failing on development R after
-changes to the scales package. 
+This is a minor version update to build in more functionality, namely for 
+stochastic mapping. It also fixes the test failures on r-devel caused by changes 
+to ggtree in Bioconductor 3.24. 
 
 ## Test environments
 Tested via GitHub actions on the following platforms (and R versions):
 
-* macOS-latest (release R)
-* windows-latest (release R)
-* ubuntu-latest (release R)
-* ubuntu-latest (devel R)
+* win-builder (R-devel)
+* R-hub: Linux R-devel (Ubuntu clang, Fedora gcc), Linux R-release
+* GitHub Actions
 
-Tested locally on OS X v. 13.3, R v. 4.3.1
+Tested locally on Mac OS v. 27.2.1 , R v. 4.6.2
 
 ## R CMD check results 
 

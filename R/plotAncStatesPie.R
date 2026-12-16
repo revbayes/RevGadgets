@@ -85,6 +85,12 @@
 #'                                              "3" = "Cool!"))
 #' # plot (this may take a while)
 #' plotAncStatesPie(t = example)
+#' 
+#' # plot with custom color palette
+#' # note that you must use the new state labels specified in your processAncStates call
+#' plotAncStatesPie(t = example, pie_color = c("Awesome" = "red", 
+#'                                             "Beautiful" = "green", 
+#'                                             "Cool!" = "black"))
 #'
 #' # DEC Biogeographic range evolution example (with timeline)
 #'
@@ -703,9 +709,6 @@ plotAncStatesPie <- function(t,
                         order = 1)
   p <- p + ggplot2::guides(size = "none")
 
-  # import theme
-  theme_transparent <- ggimage::theme_transparent()
-  
   # plot pies at nodes (and shoulders)
   if (cladogenetic == TRUE) {
 
