@@ -346,9 +346,11 @@ plotAncStatesPie <- function(t,
   }
 
   # set colors, add "other" if necessary
-  otherpp <- as.numeric(dplyr::pull(p$data,
-                                    var = paste0(state_pos_str_base[1],
-                                                 "other_pp")))
+  otherpp <- unlist(lapply(paste0(state_pos_str_base, "other_pp"), function(col) {
+    if (col %in% colnames(p$data)) {
+      as.numeric(dplyr::pull(p$data, var = col))
+    }
+  }))
   if (sum(otherpp, na.rm = TRUE) == 0) {
     # set default colors
     if (any(pie_colors == "default")) {
@@ -718,6 +720,10 @@ plotAncStatesPie <- function(t,
       .build_state_probs(t, state_labels, include_start_states = TRUE)
     dat_state_end <- state_probs$end
     dat_state_start <- state_probs$start
+    if (sum(otherpp, na.rm = TRUE) == 0) {
+      dat_state_end$other <- NULL
+      dat_state_start$other <- NULL
+    }
 
     # make pie plots
     pies_start <-
@@ -766,12 +772,22 @@ plotAncStatesPie <- function(t,
     df_pies_end$y <- df_pies_end$y - node_pie_nudge_y
 
     # SHOULDER PIES
+    # plotting data (exclude root node, which has no parent branch/shoulder)
+    df_pies_start <- p$data
+    df_pies_start$x <- df_pies_start$x[match(df_pies_start$parent,
+                                             df_pies_start$node)]
+    df_pies_start <- df_pies_start[df_pies_start$parent != df_pies_start$node, ]
+    # adjust nudges
+    df_pies_start$x <- df_pies_start$x - shoulder_pie_nudge_x
+    df_pies_start$y <- df_pies_start$y - shoulder_pie_nudge_y
+
     # save pies as images and plot as raster grobs
+    pies_start_to_plot <- pies_start[as.character(df_pies_start$node)]
     results_start <- list()
-    for (i in seq_len(length(pies_start))) {
+    for (i in seq_len(length(pies_start_to_plot))) {
       ggplot2::ggsave(
         paste0(tmp,"/.temp.png"),
-        plot = pies_start[[i]],
+        plot = pies_start_to_plot[[i]],
         bg = "transparent",
         width = 3,
         height = 3,
@@ -782,13 +798,6 @@ plotAncStatesPie <- function(t,
       results_start[[i]] <-
         ggplotify::as.ggplot(grid::rasterGrob(pie, interpolate = TRUE))
     }
-    # plotting data
-    df_pies_start <- p$data
-    df_pies_start$x <- df_pies_start$x[match(df_pies_start$parent,
-                                             df_pies_start$node)]
-    # adjust nudges
-    df_pies_start$x <- df_pies_start$x - shoulder_pie_nudge_x
-    df_pies_start$y <- df_pies_start$y - shoulder_pie_nudge_y
 
     # save pies as images and plot as raster grobs
     # TIP PIES
